@@ -1,0 +1,22 @@
+{
+  "name": "screenstream-verifier",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "CI=true DO_NOT_TRACK=1 CLOUDFLARE_CF_FETCH_ENABLED=false cf build --mode development",
+    "build:release": "node scripts/build-release.mjs",
+    "operator": "node scripts/operator.mjs",
+    "deploy:release": "node scripts/deploy-release.mjs",
+    "typecheck": "tsc",
+    "test": "npm run build && node --test \"test/**/*.test.mjs\""
+  },
+  "devDependencies": {
+    "@cloudflare/build-output-utils": "1.0.5",
+    "@cloudflare/test-server": "0.3.2",
+    "@cloudflare/vite-plugin": "2.2.3",
+    "@cloudflare/workers-types": "5.20261217.1",
+    "cf": "1.4.0",
+    "typescript": "7.1.2",
+    "vite": "8.4.6"
+  }
+}
